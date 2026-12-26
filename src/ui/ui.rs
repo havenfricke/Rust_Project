@@ -11,7 +11,7 @@ use state::AppState;
 /// Entry point called from main.rs.
 pub fn run() -> iced::Result {
     iced::application(AppState::new, AppState::update, AppState::view)
-        .title("Hello, Rust Window!")
+        .title("Serial Tool")
         .theme(AppState::theme)
         .subscription(AppState::subscription)
         .exit_on_close_request(false)
@@ -29,15 +29,21 @@ enum Message {
 }
 
 impl AppState {
+    // Resemblant of static method in C#
     fn new() -> (Self, Task<Message>) {
         (Self::default(), Task::none())
     }
 
+    // Update uses the match statement to dispatch logic on the condition of an explicit enum recognized
     fn update(&mut self, message: Message) -> Task<Message> {
         match message {
+
             Message::Increment => self.counter += 1,
+
             Message::Decrement => self.counter -= 1,
+
             Message::InputChanged(value) => self.input = value,
+
             Message::Submit => {
                 let trimmed = self.input.trim();
                 if !trimmed.is_empty() {
@@ -45,10 +51,12 @@ impl AppState {
                     self.input.clear();
                 }
             }
+
             Message::CloseRequested(id) => {
                 println!("Closing window...");
                 return window::close(id);
             }
+
         }
         Task::none()
     }
