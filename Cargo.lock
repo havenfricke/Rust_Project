@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "Rust_Project"
+version = "0.1.0"
+dependencies = [
+ "dioxus",
+]
+
+[[package]]
 name = "adler2"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3612,13 +3619,6 @@ dependencies = [
  "libc",
  "untrusted",
  "windows-sys 0.52.0",
-]
-
-[[package]]
-name = "rust_serial_interface"
-version = "0.1.0"
-dependencies = [
- "dioxus",
 ]
 
 [[package]]
