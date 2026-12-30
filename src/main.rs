@@ -1,7 +1,9 @@
 mod outlet;
-use crate::outlet::app;
+mod ui_components;
 
 fn main() {
-    dioxus::launch(app);
+    dioxus::launch(outlet::app);
 }
+
+
 
