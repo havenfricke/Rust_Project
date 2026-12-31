@@ -1,12 +1,17 @@
 use dioxus::prelude::*;
 use crate::ui_components::Card;
+use crate::ui_components::Dropdown;
 
 /// The main UI outlet where components are used.
 pub fn app() -> Element {
     rsx! {
         Card {
-            title: "Counter",
-            p { "Anything here is passed as children" }
+            title: "Card Title",
+            div { 
+                Dropdown {
+                    items: &["Option 1", "Option 2", "Option 3"]
+                } 
+            }
         }
     }
 }
