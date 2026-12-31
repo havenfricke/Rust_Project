@@ -11,6 +11,7 @@ pub fn app() -> Element {
             width: "auto",
             overflow_x: "hidden",
             display: "flex",
+            flex_direction: "column",
             Card {
                 title: "Card Title",
                 div { 
