@@ -6,13 +6,20 @@ use crate::ui_components::Dropdown;
 #[component]
 pub fn app() -> Element {
     rsx! {
-        Card {
-            title: "Card Title",
-            div { 
-                Dropdown {
-                    items: &["Option 1", "Option 2", "Option 3"]
-                } 
+        div {
+            height: "100vh",
+            width: "auto",
+            overflow_x: "hidden",
+            display: "flex",
+            Card {
+                title: "Card Title",
+                div { 
+                    Dropdown {
+                        items: &["Option 1", "Option 2", "Option 3"]
+                    } 
+                }
             }
         }
+        
     }
 }
